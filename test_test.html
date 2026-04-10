@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Timeline: How the Brain Learns</title>
+    <style>
+        :root {
+            --primary-blue: #004a99;
+            --light-gray: #f4f7f9;
+            --dark-gray: #333333;
+            --border-gray: #cccccc;
+            --focus-outline: #ffbf47;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background-color: var(--white);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            border-bottom: 2px solid var(--primary-blue);
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+        }
+
+        h1 { color: var(--primary-blue); margin-bottom: 10px; }
+
+        .intro { margin-bottom: 20px; font-size: 1.1rem; }
+
+        /* Filter Buttons */
+        .filter-nav {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background-color: var(--light-gray);
+            border: 1px solid var(--primary-blue);
+            padding: 8px 16px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .filter-btn:hover, .filter-btn:focus {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .filter-btn.active {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        /* Timeline Structure */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+            border-left: 4px solid var(--primary-blue);
+            margin-left: 20px;
+        }
+
+        .event-card {
+            position: relative;
+            margin: 0 0 30px 30px;
+            padding: 15px;
+            background: var(--light-gray);
+            border: 1px solid var(--border-gray);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .event-card::before {
+            content: "";
+            position: absolute;
+            left: -39px;
+            top: 20px;
+            width: 15px;
+            height: 15px;
+            background: var(--primary-blue);
+            border-radius: 50%;
+            border: 3px solid var(--white);
+        }
+
+        .event-card:hover, .event-card:focus {
+            transform: scale(1.02);
+            outline: 3px solid var(--focus-outline);
+            background: var(--white);
+        }
+
+        .event-label {
+            font-weight: bold;
+            color: var(--primary-blue);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .event-title { margin: 5px 0; font-size: 1.25rem; }
+
+        /* Detail Panel */
+        #detail-panel {
+            display: none;
+            margin-top: 30px;
+            padding: 25px;
+            background-color: #eef4fb;
+            border: 2px solid var(--primary-blue);
+            border-radius: 8px;
+            position: sticky;
+            bottom: 20px;
+            box-shadow: 0 -4px 10px rgba(0,0,0,0.1);
+        }
+
+        .panel-active { display: block !important; }
+
+        .reflection-box {
+            margin-top: 15px;
+            padding: 15px;
+            background: var(--white);
+            border-left: 5px solid var(--primary-blue);
+            font-style: italic;
+        }
+
+        .close-btn {
+            float: right;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-blue);
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0,0,0,0);
+            border: 0;
+        }
+
+        @media (max-width: 600px) {
+            .timeline { margin-left: 10px; }
+            .event-card { margin-left: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>How Learning Rewires Your Brain</h1>
+        <p class="intro">
+            Explore the biological journey of a new thought. Learning isn't just about "storing" facts; it is the physical remodeling of your brain's structure. 
+            <strong>Click an event below to dive deeper into the science.</strong>
+        </p>
+    </header>
+
+    <nav class="filter-nav" aria-label="Timeline Filters">
+        <button class="filter-btn active" onclick="filterEvents('all', this)">All Stages</button>
+        <button class="filter-btn" onclick="filterEvents('micro', this)">Micro Level (Cells)</button>
+        <button class="filter-btn" onclick="filterEvents('macro', this)">Macro Level (Structure)</button>
+    </nav>
+
+    <main class="timeline" id="timeline-container">
+        <article class="event-card" tabindex="0" data-category="micro" onclick="showDetail(0)">
+            <span class="event-label">Step 1</span>
+            <h2 class="event-title">Initial Encoding</h2>
+            <p>Sensory information enters the brain. Neurons (brain cells) fire electrical signals to transmit new data.</p>
+        </article>
+
+        <article class="event-card" tabindex="0" data-category="micro" onclick="showDetail(1)">
+            <span class="event-label">Step 2</span>
+            <h2 class="event-title">Synaptic Signaling</h2>
+            <p>Chemicals called neurotransmitters cross the gap between neurons. This creates a temporary connection.</p>
+        </article>
+
+        <article class="event-card" tabindex="0" data-category="micro" onclick="showDetail(2)">
+            <span class="event-label">Step 3</span>
+            <h2 class="event-title">Long-Term Potentiation (LTP)</h2>
+            <p>Repeated firing strengthens the bond between neurons. The "pathway" becomes easier for the brain to use.</p>
+        </article>
+
+        <article class="event-card" tabindex="0" data-category="macro" onclick="showDetail(3)">
+            <span class="event-label">Step 4</span>
+            <h2 class="event-title">Structural Plasticity</h2>
+            <p>The brain physically changes. New branches called dendrites grow to create more docking points for information.</p>
+        </article>
+
+        <article class="event-card" tabindex="0" data-category="macro" onclick="showDetail(4)">
+            <span class="event-label">Step 5</span>
+            <h2 class="event-title">Myelination</h2>
+            <p>A fatty layer called myelin wraps around used pathways. This acts like insulation on a wire, speeding up thought processes.</p>
+        </article>
+
+        <article class="event-card" tabindex="0" data-category="macro" onclick="showDetail(5)">
+            <span class="event-label">Step 6</span>
+            <h2 class="event-title">Consolidation</h2>
+            <p>During rest and sleep, the brain moves memories from temporary storage to long-term "hard drive" areas.</p>
+        </article>
+    </main>
+
+    <section id="detail-panel" aria-live="polite">
+        <button class="close-btn" onclick="closePanel()" aria-label="Close detail panel">×</button>
+        <h2 id="detail-title"></h2>
+        <div id="detail-desc"></div>
+        <div class="reflection-box">
+            <strong>Reflection:</strong>
+            <p id="detail-question"></p>
+        </div>
+    </section>
+</div>
+
+<script>
+    const eventData = [
+        {
+            title: "Initial Encoding",
+            fullDesc: "Encoding is the first step in creating a memory. When you hear a lecture or read a book, your sensory organs send electrical impulses to the thalamus and hippocampus. At this stage, the information is very fragile and can be easily forgotten if you are distracted.",
+            question: "Think of a time you were distracted while studying. Based on this, why did the information fail to 'stick'?"
+        },
+        {
+            title: "Synaptic Signaling",
+            fullDesc: "A synapse is the microscopic gap between two neurons. To pass a message, the sending neuron releases chemicals called neurotransmitters. These chemicals float across the gap and 'plug into' receptors on the receiving neuron, like a key into a lock.",
+            question: "If these chemicals are the 'bridge' for learning, how might physical health (like nutrition or hydration) impact your ability to focus?"
+        },
+        {
+            title: "Long-Term Potentiation (LTP)",
+            fullDesc: "LTP is the process where connections between neurons become stronger through frequent use. Scientists often say, 'Neurons that fire together, wire together.' The more you practice a skill, the more permanent this cellular connection becomes.",
+            question: "What is one skill you've practiced so much that it feels like 'second nature'? That is LTP in action!"
+        },
+        {
+            title: "Structural Plasticity",
+            fullDesc: "Neuroplasticity is the brain's ability to reorganize itself. During intense learning, neurons actually sprout new 'branches' called dendrites. This increases the surface area of the cell, allowing it to receive even more signals from other neurons.",
+            question: "How does the idea that your brain 'physically grows' change the way you view a difficult subject like Math or Science?"
+        },
+        {
+            title: "Myelination",
+            fullDesc: "Myelin is a white, fatty substance that coats the axons (the 'wires') of your neurons. Myelination is essential for mastery. It can increase the speed of electrical signals by up to 100 times, which is why experts can perform tasks much faster than beginners.",
+            question: "When you start a new task, it feels 'clunky.' After weeks, it feels 'smooth.' How does myelination explain this transition?"
+        },
+        {
+            title: "Consolidation",
+            fullDesc: "Consolidation is the process of stabilizing a memory trace after the initial acquisition. This mostly happens while you sleep! The hippocampus 'replays' the day's learning and transfers it to the neocortex for long-term storage. Without sleep, this process is interrupted.",
+            question: "For a student balancing work and school, sleep is often the first thing cut. Knowing this, how might a quick 20-minute nap affect your exam scores?"
+        }
+    ];
+
+    function showDetail(index) {
+        const data = eventData[index];
+        document.getElementById('detail-title').innerText = data.title;
+        document.getElementById('detail-desc').innerText = data.fullDesc;
+        document.getElementById('detail-question').innerText = data.question;
+        
+        const panel = document.getElementById('detail-panel');
+        panel.classList.add('panel-active');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function closePanel() {
+        document.getElementById('detail-panel').classList.remove('panel-active');
+    }
+
+    function filterEvents(category, btn) {
+        // Update active button styling
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        // Filter cards
+        const cards = document.querySelectorAll('.event-card');
+        cards.forEach(card => {
+            if (category === 'all' || card.getAttribute('data-category') === category) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+        closePanel();
+    }
+
+    // Keyboard accessibility for cards
+    document.querySelectorAll('.event-card').forEach((card, index) => {
+        card.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                showDetail(index);
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
